@@ -246,7 +246,9 @@ de `frontend_faction_leaders_tables`, celles du Vieux Monde comptées à part) e
 retirées (`land_units_onscreen_name_*`) : un nouveau seigneur est une fiche à créer (parcours A), même si
 aucune fiche existante n'est touchée. Quand il signale :
 
-1. le dire au user d'entrée ;
+1. le dire au user d'entrée, puis lancer le sous-agent `trieur-mods` (`.claude/agents/trieur-mods.md`) : il
+   range chaque pack en « rien à analyser », « hors builds » ou « à examiner » (P1 à P3), preuves à l'appui,
+   et ne fait que lire. Les étapes suivantes ne portent que sur ses packs « à examiner » ;
 2. comparer les anciennes entrées (`etat-mods\copies\<pack>\`, décompressées) aux nouvelles : tables par
    `diff_table.ps1 -Pack <pack> -Entry '<chemin interne affiché par le hook>' [-Cle key]`, scripts par `diff`.
    Avec `-Cle` (`key`, `unit`…), il donne champ par champ l'ancienne et la nouvelle valeur. « Aucune ligne
